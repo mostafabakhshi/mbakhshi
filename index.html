@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ── Primary SEO ── -->
+<title>Mostafa Bakhshi | Computational Biologist & PhD Researcher | UKB Bonn</title>
+<meta name="description" content="Mostafa Bakhshi — Computational Biologist and PhD Researcher at the University Hospital Bonn (UKB). Expert in deep learning bio-image analysis, multi-omics transcriptomics, and bioinformatics pipeline development. Author of open-source tools and peer-reviewed publications.">
+<meta name="keywords" content="Mostafa Bakhshi, Computational Biology, Bioinformatics, PhD Researcher, University Hospital Bonn, UKB, Deep Learning, Bio-image Analysis, RNA-seq, scRNA-seq, Python, Bioinformatics Pipeline, Microscopy, Image Segmentation, Multi-omics">
+<meta name="author" content="Mostafa Bakhshi">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mostafabakhshi.github.io/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+<!-- ── Open Graph (Facebook / LinkedIn) ── -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mostafa Bakhshi | Computational Biologist & PhD Researcher">
+<meta property="og:description" content="PhD Researcher at University Hospital Bonn specialising in deep learning bio-image analysis, multi-omics transcriptomics, and automated bioinformatics pipelines.">
+<meta property="og:image" content="mb2.jpg">
+<meta property="og:url" content="https://mostafabakhshi.github.io/">
+<meta property="og:locale" content="en_US">
+<meta property="profile:first_name" content="Mostafa">
+<meta property="profile:last_name" content="Bakhshi">
+
+<!-- ── Structured Data — Person (JSON-LD) ── -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mostafa Bakhshi",
+  "jobTitle": "Computational Biologist — PhD Researcher",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "University Hospital Bonn (UKB)",
+    "url": "https://www.ukbonn.de"
+  },
+  "description": "Computational biologist and bioinformatics researcher specialising in deep learning-based bio-image analysis, microscopy image segmentation, and multi-omics transcriptomics.",
+  "email": "mbak1@uni-bonn.de",
+  "url": "https://mostafabakhshi.github.io/",
+  "image": "mb2.jpg",
+  "sameAs": [
+    "https://github.com/mbakhshi",
+    "https://www.linkedin.com/in/mostafabakhshi/",
+    "https://www.researchgate.net/profile/Mostafa-Bakhshi"
+  ],
+  "knowsAbout": [
+    "Computational Biology",
+    "Bioinformatics",
+    "Deep Learning",
+    "Bio-image Analysis",
+    "RNA-seq",
+    "Single-cell RNA-seq",
+    "Python",
+    "Image Segmentation",
+    "Multi-omics"
+  ],
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Kharazmi University of Tehran"
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Azad University of Mashhad"
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',system-ui,sans-serif;background:#020617}
+
+:root{
+  --g:  #10b981;
+  --g2: #34d399;
+  --glow:rgba(16,185,129,.30);
+  --gs: rgba(16,185,129,.10);
+  --rbg:#020617;
+}
+
+/* ── LAYOUT ── */
+.app{display:flex;width:100vw;height:100vh}
+
+/* LEFT panel — narrower (30%) */
+.left{
+  width:40%;height:100%;
+  background:linear-gradient(170deg,#0f172a 0%,#162032 60%,#0f1f2e 100%);
+  position:relative;overflow:hidden;flex-shrink:0;
+}
+.left::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(16,185,129,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(16,185,129,.035) 1px,transparent 1px);
+  background-size:36px 36px;pointer-events:none;
+}
+
+/* DIVIDER */
+.divider{
+  width:3px;height:100%;flex-shrink:0;
+  background:linear-gradient(to bottom,transparent 0%,var(--g) 18%,var(--g) 82%,transparent 100%);
+  opacity:.4;
+}
+
+/* RIGHT — wider (70%) for more content space */
+.right{flex:1;height:100%;background:var(--rbg);position:relative;overflow:hidden}
+.right-bg{
+  position:absolute;inset:0;
+  background:url('main.png') no-repeat right center / cover;
+  opacity:.10;
+}
+
+/* ── CONTENT PANELS ── */
+.cpnl{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:40px 60px;
+  opacity:0;transform:translateX(28px);
+  transition:opacity .21s ease,transform .21s ease;
+  pointer-events:none;
+}
+.cpnl.on{opacity:1;transform:translateX(0);pointer-events:auto}
+
+/* ── DIAL CANVAS ── */
+.dial{position:absolute;inset:0}
+.dsvg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+
+/* ── ARC PROFILE — floats in the concave hollow of the menu arc ── */
+#arc-prf{
+  position:absolute;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;pointer-events:none;
+  /* left / top / width / transform set by JS from arc geometry */
+}
+.arc-avt{
+  border-radius:50%;overflow:hidden;flex-shrink:0;
+  border:3px solid var(--g);
+  box-shadow:0 0 0 10px rgba(16,185,129,.16),0 14px 40px rgba(0,0,0,.80);
+  margin-bottom:16px;
+}
+.arc-avt img{width:100%;height:100%;object-fit:cover;display:block;}
+.arc-name{
+  font-size:1.45rem;font-weight:800;color:#fff;
+  letter-spacing:.5px;line-height:1.2;margin-bottom:10px;
+  text-align:center;
+}
+.arc-role{
+  font-size:.62rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--g);opacity:.90;line-height:1.9;
+  text-align:center;
+}
+/* Mobile profile header — hidden on desktop, shown on mobile */
+#mob-prf{
+  display:none;
+  position:absolute;top:0;left:0;right:0;z-index:5;
+  flex-direction:row;align-items:center;gap:12px;
+  padding:10px 18px;
+  background:linear-gradient(to bottom,rgba(2,6,23,.97) 75%,transparent 100%);
+  border-bottom:1px solid rgba(16,185,129,.18);
+}
+.mob-avt{
+  width:50px;height:50px;border-radius:50%;overflow:hidden;flex-shrink:0;
+  border:2.5px solid var(--g);
+  box-shadow:0 0 0 4px rgba(16,185,129,.15),0 4px 14px rgba(0,0,0,.60);
+}
+.mob-avt img{width:100%;height:100%;object-fit:cover;display:block}
+.mob-name{font-size:.88rem;font-weight:800;color:#fff;margin-bottom:3px;letter-spacing:.3px}
+.mob-role{font-size:.36rem;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--g);opacity:.88}
+@media(max-width:640px){
+  #arc-prf{display:none;}
+  #mob-prf{display:flex;}
+  .cpnl{top:100px;}
+}
+@media(max-width:380px){
+  .mob-avt{width:42px;height:42px}
+  .mob-name{font-size:.78rem}
+  .cpnl{top:68px;}
+}
+
+/* ── NODE BASE ── */
+.dn{
+  position:absolute;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transform:translate(-50%,-50%);
+}
+
+/* MAIN nodes */
+.mn{
+  background:#1a2f47;
+  border:2.5px solid var(--g);
+  box-shadow:0 0 0 6px rgba(16,185,129,.07),0 5px 22px rgba(0,0,0,.55);
+  cursor:pointer;z-index:4;
+  transition:background .25s,box-shadow .25s,border-color .25s;
+}
+.mn i{color:var(--g);transition:color .25s}
+.mn:hover,.mn.on{
+  background:var(--g);
+  box-shadow:0 0 0 8px rgba(16,185,129,.18),0 8px 28px var(--glow);
+}
+.mn:hover i,.mn.on i{color:#0f172a}
+
+/* MAIN labels — sit BELOW each icon */
+.mlbl{
+  position:absolute;
+  font-size:.56rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:rgba(255,255,255,.38);white-space:nowrap;pointer-events:none;
+  transform:translate(-50%,0);   /* centre horizontally under the icon */
+  transition:color .25s,opacity .32s;
+}
+.mlbl.on{color:var(--g)}
+
+/* SUB nodes */
+.sn{
+  background:#1a2f47;
+  border:2px solid var(--g2);
+  box-shadow:0 4px 14px rgba(0,0,0,.6);
+  cursor:pointer;z-index:6;opacity:0;
+  transition:background .22s,box-shadow .22s;
+}
+.sn i{color:var(--g2);transition:color .22s}
+.sn:hover,.sn.on{background:var(--g2);box-shadow:0 4px 18px rgba(52,211,153,.4)}
+.sn:hover i,.sn.on i{color:#0f172a}
+
+/* SUB labels */
+.slbl{
+  position:absolute;
+  font-size:.50rem;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
+  color:rgba(255,255,255,.30);white-space:nowrap;pointer-events:none;
+  transform:translate(-50%,0);
+  opacity:0;transition:opacity .28s;
+}
+
+/* ── CONTENT TYPOGRAPHY ── */
+.badge{display:inline-block;background:rgba(16,185,129,.14);color:var(--g);
+  font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;
+  padding:4px 14px;border-radius:20px;margin-bottom:10px}
+.ptitle{font-size:2.2rem;font-weight:800;line-height:1.15;color:#fff;margin-bottom:6px}
+.ptitle span{color:var(--g)}
+.psub{color:rgba(255,255,255,.36);font-size:.86rem;margin-bottom:24px}
+
+.welcome{text-align:center}
+.welcome .big{font-size:2.8rem;font-weight:800;line-height:1.2;color:#fff}
+.welcome .big span{color:var(--g)}
+.welcome p{color:rgba(255,255,255,.4);font-size:.92rem;line-height:1.7;
+  margin-top:14px;max-width:420px;margin-inline:auto}
+.welcome .tip{margin-top:26px;color:rgba(255,255,255,.16);font-size:.76rem}
+.welcome .tip i{color:var(--g);margin-right:5px}
+
+.arow{display:flex;gap:26px;align-items:flex-start}
+.avt{width:110px;height:110px;border-radius:50%;border:3px solid var(--g);
+  background:var(--gs);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.avt i{font-size:38px;color:var(--g);opacity:.55}
+.atxt p{color:rgba(255,255,255,.64);font-size:.9rem;line-height:1.8;margin-bottom:10px}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:rgba(255,255,255,.04);border:1px solid rgba(16,185,129,.22);
+  color:rgba(255,255,255,.74);padding:7px 18px;border-radius:24px;font-size:.84rem}
+.chip.hi{background:var(--g);border-color:var(--g);color:#0f172a;font-weight:700}
+
+.tl{position:relative;padding-left:20px}
+.tl::before{content:'';position:absolute;left:0;top:4px;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--g),transparent)}
+.ti{position:relative;padding:0 0 22px 26px}
+.ti::before{content:'';position:absolute;left:-4px;top:5px;width:8px;height:8px;
+  border-radius:50%;background:var(--g);border:2px solid var(--rbg)}
+.td{font-size:.72rem;color:var(--g);font-weight:700;margin-bottom:2px}
+.ti h3{font-size:.96rem;font-weight:600;color:#fff;margin-bottom:2px}
+.ti .co{color:rgba(255,255,255,.33);font-size:.80rem;margin-bottom:5px}
+.ti p{color:rgba(255,255,255,.55);font-size:.80rem;line-height:1.6}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.cc{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(16,185,129,.13);border-radius:12px;padding:17px;
+  transition:background .25s,border-color .25s}
+.cc:hover{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.28)}
+.cc i{font-size:22px;color:var(--g)}
+.cc h4{font-size:.68rem;color:rgba(255,255,255,.32);margin-bottom:3px}
+.cc p{font-size:.86rem;font-weight:500;color:#fff}
+.cc a{color:#fff;text-decoration:none}
+.cc a:hover{color:var(--g)}
+
+/* ── RIGHT PANEL — PROFILE HEADER (vertical stack) ── */
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:1200px){
+  .cpnl{padding:28px 44px}
+  .ptitle{font-size:1.85rem}
+  .arc-name{font-size:1.2rem}
+  .arc-role{font-size:.54rem;letter-spacing:1.2px}
+}
+@media(max-width:900px){
+  .cpnl{padding:20px 28px}
+  .ptitle{font-size:1.5rem}
+  .arc-name{font-size:.95rem}
+  .arc-role{font-size:.42rem;letter-spacing:.6px}
+  .psub{font-size:.78rem;margin-bottom:16px}
+  .cg{gap:10px}
+  .ti h3{font-size:.88rem}
+  .chip{font-size:.78rem;padding:5px 13px}
+}
+@media(max-width:640px){
+  .app{flex-direction:column-reverse}
+  .divider{
+    width:100%;height:2px;flex-shrink:0;
+    background:linear-gradient(to right,transparent,var(--g) 20%,var(--g) 80%,transparent);
+  }
+  .left{width:100%;height:185px;flex-shrink:0}
+  .right{flex:1;min-height:0;height:auto}
+
+  /* ── Content panels: top-aligned, scrollable, no horizontal slide ── */
+  .cpnl{
+    padding:30px 18px 28px;
+    justify-content:flex-start;      /* start from top — no dead gap */
+    overflow-y:auto;                 /* scroll when content is long */
+    -webkit-overflow-scrolling:touch;/* smooth iOS scroll */
+    transform:none !important;       /* no horizontal slide on mobile */
+    transition:opacity .18s ease;    /* fade only */
+  }
+
+  .ptitle{font-size:1.15rem;margin-bottom:4px}
+  .psub{font-size:.72rem;margin-bottom:10px}
+  .badge{font-size:.54rem;padding:3px 9px;margin-bottom:6px}
+  .atxt p{font-size:.78rem;line-height:1.55;margin-bottom:8px}
+  .tl{padding-left:12px}
+  .ti{padding:0 0 10px 14px}
+  .td{font-size:.60rem}
+  .ti h3{font-size:.82rem;margin-bottom:2px}
+  .ti .co,.ti p{font-size:.72rem;line-height:1.5}
+  .cg{grid-template-columns:1fr;gap:7px}
+  .cc{padding:10px;gap:9px}
+  .cc i{font-size:17px}
+  .cc h4{font-size:.58rem}
+  .cc p{font-size:.78rem}
+  .chips{gap:5px}
+  .chip{font-size:.70rem;padding:4px 10px}
+  .welcome{text-align:center;padding-top:10px}
+  .welcome .big{font-size:1.45rem}
+  .welcome p{font-size:.78rem;margin-top:9px}
+  .welcome .tip{font-size:.68rem;margin-top:14px}
+  .mlbl{font-size:.40rem;letter-spacing:.7px}
+  .slbl{font-size:.38rem;transform:translate(-50%,0)}
+
+  /* ── Mobile sub-section tab strip ── */
+  .mob-sub-nav{
+    display:flex;flex-wrap:nowrap;gap:10px;
+    margin-bottom:20px;padding-bottom:16px;
+    border-bottom:1px solid rgba(16,185,129,.22);
+  }
+  .mob-sub-btn{
+    flex:1;
+    background:rgba(16,185,129,.10);
+    border:2px solid rgba(16,185,129,.35);
+    color:rgba(255,255,255,.82);
+    font-size:.75rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    padding:12px 10px;border-radius:12px;cursor:pointer;text-align:center;
+    font-family:inherit;transition:background .18s,color .18s,border-color .18s;
+    line-height:1.2;
+  }
+  .mob-sub-btn.on{
+    background:var(--g);color:#0f172a;border-color:var(--g);
+    box-shadow:0 2px 12px rgba(16,185,129,.35);
+  }
+
+  /* tighter badge→title spacing on mobile */
+  .badge{margin-bottom:4px}
+  .ptitle{margin-bottom:3px}
+}
+@media(max-width:380px){
+  .left{height:165px}
+  .cpnl{top:94px;}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══ LEFT ═══ -->
+<div class="left">
+
+  <!-- Profile card — sits in the concave hollow of the icon arc -->
+  <div id="arc-prf">
+    <div class="arc-avt"><img src="mb2.jpg" alt="Mostafa Bakhshi"></div>
+    <div class="arc-name">Mostafa Bakhshi</div>
+    <div class="arc-role">Computational Biologist<br>PhD Researcher&thinsp;·&thinsp;UKB Bonn</div>
+  </div>
+
+  <div class="dial" id="dial">
+    <svg class="dsvg" id="dsvg"></svg>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ RIGHT ═══ -->
+<div class="right">
+  <div class="right-bg"></div>
+
+  <!-- Mobile-only profile header (hidden on desktop) -->
+  <div id="mob-prf">
+    <div class="mob-avt"><img src="mb2.jpg" alt="Mostafa Bakhshi"></div>
+    <div>
+      <div class="mob-name">Mostafa Bakhshi</div>
+      <div class="mob-role">Computational Biologist&thinsp;·&thinsp;PhD Researcher&thinsp;·&thinsp;UKB Bonn</div>
+    </div>
+  </div>
+
+  <div class="cpnl on" id="p-welcome">
+    <div class="welcome">
+      <div class="big">Hi, I'm<br><span>Mostafa Bakhshi</span></div>
+      <p>PhD Researcher in Computational Biology & AI — building deep learning tools for automated biomedical microscopy analysis.</p>
+      <div class="tip"><i class="fas fa-hand-pointer"></i> Click any icon to explore</div>
+    </div>
+  </div>
+
+  <!-- panels p-0…p-5 are populated dynamically by JS -->
+  <div class="cpnl" id="p-0"></div>
+  <div class="cpnl" id="p-1"></div>
+  <div class="cpnl" id="p-2"></div>
+  <div class="cpnl" id="p-3"></div>
+  <div class="cpnl" id="p-4"></div>
+  <div class="cpnl" id="p-5"></div>
+</div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   SECTIONS — mainHtml shown on main-icon click;
+              subs[j].html shown on sub-icon click
+══════════════════════════════════════════ */
+const SEC = [
+  /* ── 0 · ABOUT ── */
+  { label:'About', icon:'fa-user-tie', panel:'p-0',
+    mainHtml:`
+      <span class="badge">About Me</span>
+      <div class="ptitle">Mostafa <span>Bakhshi</span></div>
+      <div class="psub">Computational Biologist · Bioinformatics Researcher · University Hospital Bonn</div>
+      <div class="atxt">
+        <p>Computational biologist and bioinformatics researcher at the University Hospital Bonn (UKB), specialising in deep learning-based bio-image analysis, microscopy image segmentation, and multi-omics transcriptomics.</p>
+        <p>Proven track record building end-to-end automated pipelines for 3D fluorescence microscopy, bulk and long-read RNA-seq, and single-cell analysis. Strong background in computer vision, quantitative feature extraction, and open-source tool development.</p>
+        <p>Currently a PhD applicant at the Institute of Anatomy, with a co-authored manuscript under review at <strong style="color:var(--g)">Human Molecular Genetics</strong> and an open-source Imaris plugin published on GitHub.</p>
+      </div>`,
+    subs:[
+      { l:'Profile', i:'fa-id-card', html:`
+        <span class="badge">Profile</span>
+        <div class="ptitle">Quick <span>Overview</span></div>
+        <div class="psub">mbak1@uni-bonn.de · University Hospital Bonn · Bonn, Germany</div>
+        <div class="chips">
+          <span class="chip hi">Computational Biology</span><span class="chip hi">Bioinformatics</span>
+          <span class="chip hi">Deep Learning</span><span class="chip hi">Bio-image Analysis</span>
+          <span class="chip hi">Python · R · Bash</span>
+          <span class="chip">Multi-omics Transcriptomics</span><span class="chip">Computer Vision</span>
+          <span class="chip">Open-Source Development</span><span class="chip">GPU Computing</span>
+          <span class="chip">English</span><span class="chip">German</span><span class="chip">Persian</span>
+        </div>
+        <div class="cg" style="margin-top:14px">
+          <div class="cc"><i class="fas fa-hospital"></i><div><h4>Institution</h4><p>University Hospital Bonn (UKB)</p></div></div>
+          <div class="cc"><i class="fas fa-flask"></i><div><h4>Department</h4><p>Institute of Anatomy</p></div></div>
+          <div class="cc"><i class="fas fa-envelope"></i><div><h4>Email</h4><p><a href="mailto:mbak1@uni-bonn.de">mbak1@uni-bonn.de</a></p></div></div>
+          <div class="cc"><i class="fas fa-map-marker-alt"></i><div><h4>Location</h4><p>Bonn, Germany</p></div></div>
+        </div>`},
+      { l:'Research', i:'fa-microscope', html:`
+        <span class="badge">Research Focus</span>
+        <div class="ptitle">Core <span>Interests</span></div>
+        <div class="psub">Three intersecting research areas</div>
+        <div class="tl">
+          <div class="ti"><div class="td">Primary</div><h3>Deep Learning for Bio-image Analysis</h3><div class="co">Microscopy · Segmentation · Quantification</div><p>End-to-end AI pipelines for 3D fluorescence and confocal microscopy. Projects include DanaFish (87% detection accuracy) and Purkinje cell dendrite segmentation (3D U-Net, IoU ≈ 0.92).</p></div>
+          <div class="ti"><div class="td">Secondary</div><h3>Multi-omics & Transcriptomics</h3><div class="co">Bulk RNA-seq · scRNA-seq · Long-read ONT</div><p>End-to-end pipelines for 31-sample RNA-seq studies, single-cell analysis with Seurat, and ONT long-read isoform discovery with StringTie2/Bambu. Co-author on manuscript under review at Human Molecular Genetics.</p></div>
+          <div class="ti"><div class="td">Applied</div><h3>Open-Source Tool Development</h3><div class="co">GitHub · Imaris Plugins · Nextflow / nf-core</div><p>Published open-source Imaris plugin for SWC annotation export with batch processing. Reproducible bioinformatics workflows via Nextflow/nf-core, Docker, and SLURM.</p></div>
+        </div>`}
+    ]},
+
+  /* ── 1 · EXPERIENCE ── */
+  { label:'Experience', icon:'fa-briefcase', panel:'p-1',
+    mainHtml:`
+      <span class="badge">Experience</span>
+      <div class="ptitle">My <span>Journey</span></div>
+      <div class="psub">Bioinformatics Research · Data Science</div>
+      <div class="tl">
+        <div class="ti"><div class="td">Sep 2024 – Present</div><h3>Bioinformatics Researcher — PhD applicant</h3><div class="co">University Hospital Bonn (UKB), Institute of Anatomy · Bonn, Germany</div><p>Deep learning pipelines for fluorescence microscopy (DanaFish ~87% accuracy; Purkinje 3D U-Net IoU ≈ 0.92), bulk/long-read RNA-seq on 31 zebrafish samples, and scRNA-seq with Seurat. Co-author on manuscript under review at Human Molecular Genetics. Published open-source Imaris plugin on GitHub.</p></div>
+        <div class="ti"><div class="td">Oct 2020 – Jun 2024</div><h3>Data Scientist</h3><div class="co">SEBA Company · Tehran, Iran</div><p>Designed statistical models for student datasets in Python and R. Built KPI dashboards that cut manual reporting by 20 hours/week. Maintained data integrity and generated reports with SQL (SQLite, PostgreSQL).</p></div>
+      </div>`,
+    subs:[
+      { l:'Current', i:'fa-star', html:`
+        <span class="badge">Current Role</span>
+        <div class="ptitle">UKB <span>Bonn</span></div>
+        <div class="psub">Bioinformatics Researcher — PhD applicant · Sep 2024 – Present</div>
+        <div class="tl">
+          <div class="ti"><div class="td">Project 1</div><h3>DanaFish — Zebrafish Larval Image Analysis</h3><div class="co">Object detection · ~87% accuracy · 250+ training images</div><p>Automated deep learning pipeline for detection and quantification of spinal cord regions and cells in zebrafish larvae fluorescence microscopy. Implemented automated spinal cord length measurement, cell-to-spinal-cord distance calculation, spatial cell clustering, and per-image Excel reporting.</p></div>
+          <div class="ti"><div class="td">Project 2</div><h3>Purkinje Cell Dendrite Segmentation</h3><div class="co">3D U-Net · TensorFlow + GPU · IoU ≈ 0.92</div><p>Deep learning framework for 3D confocal microscopy segmentation of Purkinje cell dendrites. Published open-source Imaris plugin on GitHub for SWC batch export (resolving a missing feature in the latest Imaris release). 3D component analysis using NumPy, SciPy, scikit-image.</p></div>
+        </div>`},
+      { l:'Previous', i:'fa-clock-rotate-left', html:`
+        <span class="badge">Previous Role</span>
+        <div class="ptitle">SEBA <span>Company</span></div>
+        <div class="psub">Data Scientist · Oct 2020 – Jun 2024 · Tehran, Iran</div>
+        <div class="tl">
+          <div class="ti"><div class="td">2020–2024</div><h3>Statistical Modelling & Dashboards</h3><div class="co">Python · R · SQL</div><p>Designed statistical analysis models for large student datasets. Built KPI dashboards reducing manual reporting time by 20 hours/week. Maintained data integrity across organisational workflows and generated reports with SQL (SQLite, PostgreSQL).</p></div>
+          <div class="ti"><div class="td">Stack</div><h3>Tools Used</h3><div class="co">Python · R · Pandas · scikit-learn · Matplotlib · SQL</div><p>NumPy, Pandas, SciPy, scikit-learn for analysis. Matplotlib/Seaborn and Openpyxl for reporting. Statistical modelling in R. Data management and querying in SQLite and PostgreSQL.</p></div>
+        </div>`},
+      { l:'Projects', i:'fa-folder-open', html:`
+        <span class="badge">Research Projects</span>
+        <div class="ptitle">Key <span>Work</span></div>
+        <div class="psub">UKB · Institute of Anatomy · 2024–present</div>
+        <div class="tl">
+          <div class="ti"><div class="td">RNA-seq</div><h3>Bulk RNA-seq — DDR2 Paralog Study in Zebrafish</h3><div class="co">31 samples · 5 groups · Co-author HMG-2025-OA-01150.R1</div><p>FastQC/MultiQC → STAR → Salmon → DESeq2 → SVA multi-batch correction across 5 experimental groups. Investigated ddr2a knockdown and ddr2b knockout transcriptional consequences.</p></div>
+          <div class="ti"><div class="td">Long-read & scRNA</div><h3>ONT Long-Read & Single-Cell RNA-seq</h3><div class="co">StringTie2 v3.0.3 · Bambu · Seurat</div><p>ONT long-read pipeline for novel transcript and isoform discovery. scRNA-seq on murine samples using Seurat to characterise immune responses and macrophage populations.</p></div>
+        </div>`}
+    ]},
+
+  /* ── 2 · SKILLS ── */
+  { label:'Skills', icon:'fa-brain', panel:'p-2',
+    mainHtml:`
+      <span class="badge">Skills</span>
+      <div class="ptitle">Technical <span>Expertise</span></div>
+      <div class="psub">Bioimaging · Deep Learning · Genomics · Programming & Infrastructure</div>
+      <div class="chips">
+        <span class="chip hi">Deep Learning</span><span class="chip hi">Image Segmentation</span>
+        <span class="chip hi">Python</span><span class="chip hi">R / Bioconductor</span>
+        <span class="chip hi">RNA-seq Pipelines</span>
+        <span class="chip">PyTorch · TensorFlow · MONAI</span>
+        <span class="chip">U-Net · 3D U-Net · Mask R-CNN</span>
+        <span class="chip">scRNA-seq (Seurat)</span>
+        <span class="chip">Nextflow / nf-core · Docker · SLURM</span>
+        <span class="chip">ImageJ/Fiji · napari · Imaris</span>
+        <span class="chip">STAR · DESeq2 · Salmon</span>
+        <span class="chip">Git/GitHub · Linux/Bash · GPU/CUDA</span>
+      </div>`,
+    subs:[
+      { l:'Bioimaging', i:'fa-microscope', html:`
+        <span class="badge">Bioimage Analysis</span>
+        <div class="ptitle">Image <span>Skills</span></div>
+        <div class="psub">Segmentation · Detection · Quantification · 3D Analysis</div>
+        <div class="chips">
+          <span class="chip hi">Instance & Semantic Segmentation</span><span class="chip hi">3D Volumetric Segmentation</span>
+          <span class="chip hi">Object Detection & Cell Counting</span><span class="chip hi">Dendrite Tracing</span>
+          <span class="chip">ROI Extraction · Fluorescence Quantification</span>
+          <span class="chip">Morphological Feature Extraction</span><span class="chip">3D Component Analysis</span>
+          <span class="chip">Cell-to-Structure Distance</span><span class="chip">Co-localisation Analysis</span>
+          <span class="chip">ImageJ / Fiji</span><span class="chip">napari</span>
+          <span class="chip">Imaris + Plugin Development</span>
+          <span class="chip">scikit-image · OpenCV · ITK · CVAT</span>
+        </div>`},
+      { l:'Deep Learning', i:'fa-microchip', html:`
+        <span class="badge">Deep Learning</span>
+        <div class="ptitle">AI <span>Architectures</span></div>
+        <div class="psub">Models · Frameworks · Training Methods</div>
+        <div class="chips">
+          <span class="chip hi">U-Net · 3D U-Net</span><span class="chip hi">Mask R-CNN</span>
+          <span class="chip hi">Vision Transformers (ViT)</span>
+          <span class="chip hi">PyTorch</span><span class="chip hi">TensorFlow / Keras</span>
+          <span class="chip">CNNs · StarDist · Cellpose · MONAI</span>
+          <span class="chip">Transfer Learning</span><span class="chip">Self-Supervised Pretraining</span>
+          <span class="chip">Few-Shot / Annotation-Efficient Learning</span>
+          <span class="chip">Data Augmentation</span><span class="chip">GPU Training (CUDA)</span>
+          <span class="chip">IoU · mAP · Precision/Recall · Cross-Validation</span>
+        </div>`},
+      { l:'Genomics', i:'fa-dna', html:`
+        <span class="badge">Genomics & Omics</span>
+        <div class="ptitle">Transcriptomics <span>Stack</span></div>
+        <div class="psub">Bulk RNA-seq · scRNA-seq · Long-read ONT · Programming</div>
+        <div class="chips">
+          <span class="chip hi">Bulk RNA-seq</span><span class="chip hi">scRNA-seq (Seurat)</span>
+          <span class="chip hi">Long-read RNA-seq (ONT)</span>
+          <span class="chip hi">DESeq2 · edgeR · limma</span>
+          <span class="chip">STAR · Salmon · StringTie2 · Bambu</span>
+          <span class="chip">FastQC / MultiQC · nf-core/rnaseq</span>
+          <span class="chip">GO / Pathway Analysis · clusterProfiler</span>
+          <span class="chip">SVA Batch Correction · minimap2 · BWA</span>
+          <span class="chip">samtools · bedtools · seqkit · IGV</span>
+          <span class="chip">Python · R/Bioconductor · Bash · SQL</span>
+          <span class="chip">NumPy · Pandas · SciPy · scikit-learn</span>
+          <span class="chip">Docker · SLURM · Nextflow · Git/GitHub</span>
+        </div>`}
+    ]},
+
+  /* ── 3 · EDUCATION ── */
+  { label:'Education', icon:'fa-graduation-cap', panel:'p-3',
+    mainHtml:`
+      <span class="badge">Education</span>
+      <div class="ptitle">My <span>Degrees</span></div>
+      <div class="psub">MSc AI · BSc Software Engineering · Certifications</div>
+      <div class="tl">
+        <div class="ti"><div class="td">Oct 2017 – Sep 2020</div><h3>MSc — Computer Engineering (Artificial Intelligence)</h3><div class="co">Kharazmi University of Tehran · Iran</div><p>Master's specialising in AI, providing the theoretical and applied foundation for deep learning research and computational biology pipelines.</p></div>
+        <div class="ti"><div class="td">Oct 2009 – Feb 2014</div><h3>BSc — Computer Engineering (Software Engineering)</h3><div class="co">Azad University of Mashhad · Iran</div><p>Bachelor's establishing core competencies in programming, algorithms, data structures, and software architecture.</p></div>
+        <div class="ti"><div class="td">2021–2023</div><h3>Professional Certifications</h3><div class="co">Johns Hopkins · Harvard · Kaggle</div><p>Genomic Data Science Specialization (Coursera/Johns Hopkins, Nov 2022) · CS50 Computer Science (Harvard, Sep 2023) · Data Science & Machine Learning (Kaggle, Dec 2021).</p></div>
+      </div>`,
+    subs:[
+      { l:'MSc', i:'fa-university', html:`
+        <span class="badge">MSc Degree</span>
+        <div class="ptitle">Computer Engineering <span>(AI)</span></div>
+        <div class="psub">Kharazmi University of Tehran · Oct 2017 – Sep 2020</div>
+        <div class="tl">
+          <div class="ti"><div class="td">2017–2020</div><h3>Master of Science — Artificial Intelligence</h3><div class="co">Kharazmi University of Tehran · Iran</div><p>Graduate specialisation in Artificial Intelligence with focus on machine learning, deep learning architectures, computer vision, and statistical modelling. This degree provides the direct academic foundation for current bioinformatics and bio-image analysis research at UKB Bonn.</p></div>
+        </div>`},
+      { l:'BSc', i:'fa-book-open', html:`
+        <span class="badge">BSc Degree</span>
+        <div class="ptitle">Computer Engineering <span>(Software)</span></div>
+        <div class="psub">Azad University of Mashhad · Oct 2009 – Feb 2014</div>
+        <div class="tl">
+          <div class="ti"><div class="td">2009–2014</div><h3>Bachelor of Science — Software Engineering</h3><div class="co">Azad University of Mashhad · Iran</div><p>Four-year engineering degree developing core competencies in programming, algorithms, software architecture, operating systems, and database design — forming the software engineering backbone underpinning subsequent AI and bioinformatics work.</p></div>
+        </div>`},
+      { l:'Certs', i:'fa-certificate', html:`
+        <span class="badge">Certifications</span>
+        <div class="ptitle">Professional <span>Training</span></div>
+        <div class="psub">Online & university-based certifications</div>
+        <div class="tl">
+          <div class="ti"><div class="td">Nov 2022</div><h3>Genomic Data Science Specialization</h3><div class="co">Coursera / Johns Hopkins University</div><p>Comprehensive specialisation covering genomic data analysis, sequence analysis, Python for genomics, and statistical methods for high-throughput biological data.</p></div>
+          <div class="ti"><div class="td">Sep 2023</div><h3>CS50 — Introduction to Computer Science</h3><div class="co">Harvard University (edX)</div><p>Harvard's flagship CS course covering algorithms, data structures, memory management, and software engineering principles across C, Python, SQL, and JavaScript.</p></div>
+          <div class="ti"><div class="td">Dec 2021</div><h3>Data Science & Machine Learning</h3><div class="co">Kaggle</div><p>Practical ML training covering pandas, feature engineering, scikit-learn, model evaluation, and competition-grade data science workflows.</p></div>
+        </div>`}
+    ]},
+
+  /* ── 4 · PUBLICATIONS ── */
+  { label:'Publications', icon:'fa-book', panel:'p-4',
+    mainHtml:`
+      <span class="badge">Publications</span>
+      <div class="ptitle">My <span>Research</span></div>
+      <div class="psub">2 journal manuscripts · 2 conference papers · manuscripts in preparation</div>
+      <div class="tl">
+        <div class="ti"><div class="td">2025 · Under Review</div><h3>DDR2 & Palate Malformations — Human Molecular Genetics</h3><div class="co">HMG-2025-OA-01150.R1 · Co-author</div><p>Evidence that disruption of Discoidin Domain Receptor 2 contributes to palate malformations through effects on the extracellular matrix. Bulk RNA-seq co-authorship on 31 zebrafish samples.</p></div>
+        <div class="ti"><div class="td">2024 · Submitted</div><h3>Mitochondrial circRNAs & Epigenetics — IJBM</h3><div class="co">International Journal of Biological Macromolecules · Nov 2024</div><p>Mitochondrial Genome-derived circRNAs: Unveiling Epigenetic Regulators in Redox Signaling and RNA Biogenesis.</p></div>
+        <div class="ti"><div class="td">2023 · Conference</div><h3>Heart Disease Prediction — Hybrid ML Model</h3><div class="co">Int. Conference on Soft Computing & Machine Intelligence · Mar 2023</div><p>Hybrid model combining decision tree and neural network for cardiovascular disease prediction.</p></div>
+      </div>`,
+    subs:[
+      { l:'Journals', i:'fa-newspaper', html:`
+        <span class="badge">Journal Articles</span>
+        <div class="ptitle">Peer-Reviewed <span>Manuscripts</span></div>
+        <div class="psub">Under review & submitted</div>
+        <div class="tl">
+          <div class="ti"><div class="td">2025 · Under Review</div><h3>Evidence that disruption of Discoidin Domain Receptor 2 contributes to palate malformations through effects on the extracellular matrix</h3><div class="co">Human Molecular Genetics · HMG-2025-OA-01150.R1</div><p>Co-author. Bulk paired-end RNA-seq study on 31 zebrafish samples across two batches, investigating ddr2a knockdown and ddr2b knockout. Pipeline: FastQC/MultiQC → STAR → Salmon → DESeq2 → SVA batch correction across 5 experimental groups.</p></div>
+          <div class="ti"><div class="td">2024 · Submitted</div><h3>Mitochondrial Genome-derived circRNAs: Unveiling Epigenetic Regulators in Redox Signaling, RNA Biogenesis</h3><div class="co">International Journal of Biological Macromolecules · Nov 2024</div><p>Investigation of mitochondrial genome-derived circular RNAs functioning as epigenetic regulators in redox signaling pathways and RNA biogenesis mechanisms.</p></div>
+        </div>`},
+      { l:'Conferences', i:'fa-chalkboard-user', html:`
+        <span class="badge">Conference Papers</span>
+        <div class="ptitle">Research <span>Presentations</span></div>
+        <div class="psub">Machine learning · Cardiovascular prediction</div>
+        <div class="tl">
+          <div class="ti"><div class="td">Mar 2023</div><h3>Heart Disease Prediction Using Hybrid Machine Learning Model Based on Decision Tree and Neural Network</h3><div class="co">International Conference on Soft Computing & Machine Intelligence</div><p>Hybrid ML approach combining decision tree and neural network architectures for heart disease prediction, demonstrating improved accuracy over single-model baselines.</p></div>
+          <div class="ti"><div class="td">Sep 2022</div><h3>Cardiovascular Disease Prediction Model with the Productivity of Combining Feature Selection Algorithms</h3><div class="co">2nd Iran National Informatics Conference</div><p>Novel methodology combining multiple feature selection algorithms to improve the accuracy and interpretability of cardiovascular disease classification models.</p></div>
+        </div>`},
+      { l:'In Prep', i:'fa-pen-to-square', html:`
+        <span class="badge">In Preparation</span>
+        <div class="ptitle">Upcoming <span>Manuscripts</span></div>
+        <div class="psub">Active research outputs being prepared for submission</div>
+        <div class="tl">
+          <div class="ti"><div class="td">In Preparation</div><h3>DanaFish — Automated Zebrafish Larval Image Analysis</h3><div class="co">Institute of Anatomy, UKB · Bioinformatics / Computer Vision journal</div><p>Deep learning pipeline for automated detection and quantification of spinal cord regions and cells in zebrafish larvae fluorescence microscopy. ~87% detection accuracy on 250+ images with automated Excel reporting.</p></div>
+          <div class="ti"><div class="td">In Preparation</div><h3>Purkinje Cell Dendrite 3D Segmentation Framework</h3><div class="co">Institute of Anatomy, UKB · Neuroimaging / Bioinformatics journal</div><p>3D U-Net framework (IoU ≈ 0.92) for Purkinje cell dendrite segmentation in multi-stack confocal images, with an open-source Imaris plugin for SWC batch annotation export.</p></div>
+        </div>`}
+    ]},
+
+  /* ── 5 · CONTACT ── */
+  { label:'Contact', icon:'fa-envelope', panel:'p-5',
+    mainHtml:`
+      <span class="badge">Contact</span>
+      <div class="ptitle">Get In <span>Touch</span></div>
+      <div class="psub">Mostafa Bakhshi · Bioinformatics Researcher · University Hospital Bonn</div>
+      <div class="cg">
+        <div class="cc"><i class="fas fa-envelope"></i><div><h4>Work Email</h4><p><a href="mailto:mbak1@uni-bonn.de">mbak1@uni-bonn.de</a></p></div></div>
+        <div class="cc"><i class="fab fa-linkedin"></i><div><h4>LinkedIn</h4><p><a href="https://www.linkedin.com/in/mostafabakhshi/" target="_blank" rel="noopener">linkedin.com/in/mostafabakhshi</a></p></div></div>
+        <div class="cc"><i class="fab fa-github"></i><div><h4>GitHub</h4><p><a href="https://github.com/mbakhshi" target="_blank" rel="noopener">github.com/mbakhshi</a></p></div></div>
+        <div class="cc"><i class="fas fa-building-columns"></i><div><h4>Institute</h4><p>University Hospital Bonn<br><small style="color:rgba(255,255,255,.35)">Institute of Anatomy</small></p></div></div>
+      </div>`,
+    subs:[
+      { l:'Contact', i:'fa-address-card', html:`
+        <span class="badge">Get In Touch</span>
+        <div class="ptitle">Email &amp; <span>Online</span></div>
+        <div class="psub">Direct contact &amp; professional profiles</div>
+        <div class="cg">
+          <div class="cc"><i class="fas fa-envelope"></i><div><h4>Work Email</h4><p><a href="mailto:mbak1@uni-bonn.de">mbak1@uni-bonn.de</a></p></div></div>
+          <div class="cc"><i class="fas fa-envelope"></i><div><h4>Personal Email</h4><p><a href="mailto:contact.mostafa.bakhshi@gmail.com">contact.mostafa.bakhshi@gmail.com</a></p></div></div>
+          <div class="cc"><i class="fab fa-linkedin"></i><div><h4>LinkedIn</h4><p><a href="https://www.linkedin.com/in/mostafabakhshi/" target="_blank" rel="noopener">linkedin.com/in/mostafabakhshi</a></p></div></div>
+          <div class="cc"><i class="fab fa-github"></i><div><h4>GitHub</h4><p><a href="https://github.com/mbakhshi" target="_blank" rel="noopener">github.com/mbakhshi</a></p></div></div>
+          <div class="cc"><i class="fab fa-researchgate"></i><div><h4>ResearchGate</h4><p><a href="https://www.researchgate.net/profile/Mostafa-Bakhshi" target="_blank" rel="noopener">researchgate.net/profile/Mostafa-Bakhshi</a></p></div></div>
+        </div>`},
+      { l:'Institute', i:'fa-building', html:`
+        <span class="badge">Institute</span>
+        <div class="ptitle">Where to <span>Find Me</span></div>
+        <div class="psub">University Hospital Bonn · Germany</div>
+        <div class="cg">
+          <div class="cc"><i class="fas fa-hospital"></i><div><h4>Hospital</h4><p>University Hospital Bonn (UKB)</p></div></div>
+          <div class="cc"><i class="fas fa-flask"></i><div><h4>Department</h4><p>Institute of Anatomy</p></div></div>
+          <div class="cc"><i class="fas fa-fish"></i><div><h4>Facility</h4><p>Zebrafish Core Facility</p></div></div>
+          <div class="cc"><i class="fas fa-map-marker-alt"></i><div><h4>City</h4><p>Bonn, Germany</p></div></div>
+        </div>`}
+    ]},
+];
+
+/* ══════════════════════════════════════════
+   DIMENSIONS
+══════════════════════════════════════════ */
+const leftEl = document.querySelector('.left');
+const LW = leftEl.clientWidth;
+const LH = leftEl.clientHeight;
+const N  = SEC.length;
+
+/* Detect mobile: left panel is a horizontal bottom bar when viewport ≤ 640 px */
+const IS_MOBILE = window.innerWidth <= 640;
+
+/* Node sizes — on mobile fit all icons in a horizontal row */
+const SM = IS_MOBILE
+  ? Math.min(Math.floor(LW / N * 0.70), 50)
+  : Math.max(Math.round(LW * 0.12), 50);   /* no upper cap — stays proportional */
+const SS = Math.round(SM * 0.68);                     // sub ⌀
+const LBL_BELOW = 6;                                  // px gap icon-bottom → label-top
+
+/* ══════════════════════════════════════════
+   FLIPPED ")" C-ARC — bows to the RIGHT at midpoint
+   (endpoints are to the LEFT, midpoint bulges RIGHT)
+
+   COL_MID = x of the rightmost point (arc midpoint)
+   BOW     = how far endpoints lie to the LEFT of midpoint
+   Circle centre is to the LEFT of the arc (off-screen)
+══════════════════════════════════════════ */
+/* Push arc right to open hollow for profile, but cap so sub-icons never overflow the panel */
+const COL_MID = Math.min(
+  Math.round(LW * 0.72),
+  LW - SM / 2 - Math.round(SM * 0.55) - SS - 22   // sub-icon safety margin
+);
+const BOW     = LW * 0.12;            // endpoints bow left — smaller = flatter arc, wider profile hollow
+const COL_TOP = LH * 0.18;
+const COL_BOT = LH * 0.82;
+const h_half  = (COL_BOT - COL_TOP) / 2;
+
+/* Radius of the true circular arc */
+const R_ARC   = (h_half * h_half + BOW * BOW) / (2 * BOW);
+/* Circle centre — to the LEFT, off-screen */
+const CX_ARC  = COL_MID - R_ARC;
+
+/* Returns (x, y) of icon i — arc on desktop, horizontal row on mobile */
+function colPos(i) {
+  if (IS_MOBILE) {
+    const pad = LW * 0.07;
+    const x   = pad + (i / (N - 1)) * (LW - 2 * pad);
+    const y   = LH * 0.48;
+    return { x, y };
+  }
+  const y     = COL_TOP + i * (COL_BOT - COL_TOP) / (N - 1);
+  const dy    = y - (COL_TOP + h_half);
+  const angle = Math.asin(dy / R_ARC);
+  const x     = CX_ARC + R_ARC * Math.cos(angle);
+  return { x, y };
+}
+
+/* ══════════════════════════════════════════
+   RADIAL SUB ARC
+   ─────────────────────────────────────────
+   The sub arc is placed along the OUTWARD RADIAL direction from the
+   main arc's circle centre (CX_ARC, CY_ARC) through the selected button.
+
+   Local frame at each button mi:
+     u  = outward unit radial vector  (CX_ARC → mp, normalised)
+     t  = tangential unit vector       (90° CCW from u, along the arc)
+
+   Sub icons fan out along ±t at a fixed radial offset from mp.
+   The sub arc has the SAME angular curvature as the main arc
+   (identical half-angle SUB_HALF_ANG).
+
+   Maths — all in local frame (lr = radial offset, lt = tangential offset):
+     R_sub       = half_tangential_span / sin(SUB_HALF_ANG)
+     BOW_sub     = R_sub · (1 − cos(SUB_HALF_ANG))
+     MX_local    = SM/2 + SUB_GAP + SS/2 + BOW_sub   (sub arc midpoint)
+     CX_local    = MX_local − R_sub                   (local circle centre)
+   Icon j: lt = (j − (nj−1)/2)·SUB_YGAP,  lr = CX_local + R_sub·cos(asin(lt/R_sub))
+   World: p = mp  +  lr·u  +  lt·t
+══════════════════════════════════════════ */
+const CY_ARC = COL_TOP + h_half;          // y-coordinate of main arc circle centre
+
+/* ── Position the arc profile card ── */
+(function(){
+  const el = document.getElementById('arc-prf');
+  if (!el || IS_MOBILE) return;
+  /* Card fills the concave hollow — all sizes proportional to cardW so every
+     screen shows the same visual proportions (no fixed px caps) */
+  const gap      = Math.round(LW * 0.008);                // ~0.8% of panel
+  const cardW    = Math.max((COL_MID - BOW) - SM / 2 - gap, 80);
+  const sz       = Math.round(cardW * 0.72);               // photo = 72% of card width
+  const namePx   = Math.round(cardW * 0.072);              // name font ≈ 7.2% of card
+  const rolePx   = Math.round(cardW * 0.034);              // role font ≈ 3.4% of card
+
+  const avt  = el.querySelector('.arc-avt');
+  const name = el.querySelector('.arc-name');
+  const role = el.querySelector('.arc-role');
+  if (avt)  { avt.style.width = sz + 'px'; avt.style.height = sz + 'px'; }
+  if (name) name.style.fontSize = namePx + 'px';
+  if (role) role.style.fontSize = rolePx + 'px';
+
+  el.style.width     = cardW + 'px';
+  el.style.left      = '0';
+  el.style.top       = CY_ARC + 'px';
+  el.style.transform = 'translateY(-50%)';
+})();
+
+/* Radial (u) and tangential (t) unit vectors for main button mi */
+function getRadialDir(mi) {
+  if (IS_MOBILE) {
+    /* On mobile the sub icons pop ABOVE the main icon → u points up */
+    return { ux: 0, uy: -1, tx: 1, ty: 0 };
+  }
+  const mp = colPos(mi);
+  const dx = mp.x - CX_ARC;
+  const dy = mp.y - CY_ARC;
+  return {
+    ux:  dx / R_ARC,
+    uy:  dy / R_ARC,
+    tx: -dy / R_ARC,
+    ty:  dx / R_ARC,
+  };
+}
+
+/* Convert local (lr, lt) offsets from mp → world screen coords */
+function localToWorld(mi, lr, lt) {
+  const mp = colPos(mi);
+  const d  = getRadialDir(mi);
+  return {
+    x: mp.x + lr * d.ux + lt * d.tx,
+    y: mp.y + lr * d.uy + lt * d.ty,
+  };
+}
+
+const SUB_YGAP     = SS * 1.85;                           // tangential spacing between sub icons
+const SUB_HALF_ANG = Math.asin(h_half / R_ARC) * 0.5;    // half the main arc's angular sweep → flatter curve
+const SUB_GAP      = Math.round(SM * 0.55);               // gap: main button edge → nearest sub icon
+
+/* Sub arc geometry in LOCAL frame — identical for every selected button */
+function subArcParams(nj) {
+  const h   = ((nj - 1) / 2) * SUB_YGAP;                // half tangential span of sub arc
+  const R   = h > 0 ? h / Math.sin(SUB_HALF_ANG) : 1e6; // radius for same angular sweep
+  const BOW = R * (1 - Math.cos(SUB_HALF_ANG));          // radial protrusion of midpoint vs endpoints
+  const MX_local = SM / 2 + SUB_GAP + SS / 2 + BOW;     // radial dist mp→sub arc midpoint
+  const CX_local = MX_local - R;                          // local radial pos of arc's circle centre
+  return { R, CX_local, MX_local, BOW };
+}
+
+/* World position of sub icon ji for selected main button mi */
+function subPos(mi, ji, nj) {
+  if (IS_MOBILE) {
+    const mp   = colPos(mi);
+    const step = SS * 1.55;
+    let   x    = mp.x + (ji - (nj - 1) / 2) * step;
+    /* Clamp so sub icons never leave the screen */
+    x = Math.max(SS / 2 + 4, Math.min(LW - SS / 2 - 4, x));
+    const y = mp.y - SM / 2 - SS / 2 - 10;
+    return { x, y };
+  }
+  const { R, CX_local } = subArcParams(nj);
+  const lt    = (ji - (nj - 1) / 2) * SUB_YGAP;
+  const angle = Math.asin(Math.max(-1, Math.min(1, lt / R)));
+  const lr    = CX_local + R * Math.cos(angle);
+  return localToWorld(mi, lr, lt);
+}
+
+/* ══════════════════════════════════════════
+   SVG SETUP
+══════════════════════════════════════════ */
+const dial = document.getElementById('dial');
+const svg  = document.getElementById('dsvg');
+svg.setAttribute('viewBox', `0 0 ${LW} ${LH}`);
+
+function se(tag, a) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(a)) el.setAttribute(k, v);
+  return el;
+}
+
+/* Glow filter */
+{
+  const defs = se('defs', {});
+  const f    = se('filter', { id:'glow', x:'-60%', y:'-60%', width:'220%', height:'220%' });
+  const b    = se('feGaussianBlur', { in:'SourceGraphic', stdDeviation:'10', result:'b' });
+  const m    = se('feMerge', {});
+  m.appendChild(se('feMergeNode', { in:'b' }));
+  m.appendChild(se('feMergeNode', { in:'SourceGraphic' }));
+  f.appendChild(b); f.appendChild(m); defs.appendChild(f);
+  svg.appendChild(defs);
+}
+
+/* ── Main spine: arc (desktop) or horizontal line (mobile) ── */
+if (IS_MOBILE) {
+  const p0 = colPos(0), pN = colPos(N - 1);
+  svg.appendChild(se('line', {
+    x1: p0.x.toFixed(1), y1: p0.y.toFixed(1),
+    x2: pN.x.toFixed(1), y2: pN.y.toFixed(1),
+    stroke:'rgba(16,185,129,.38)', 'stroke-width':'2',
+    'stroke-dasharray':'7 5', 'stroke-linecap':'round',
+  }));
+} else {
+  const pt = colPos(0);
+  const pb = colPos(N - 1);
+  const arcD = `M ${pt.x.toFixed(2)} ${pt.y.toFixed(2)} A ${R_ARC.toFixed(2)} ${R_ARC.toFixed(2)} 0 0 1 ${pb.x.toFixed(2)} ${pb.y.toFixed(2)}`;
+  svg.appendChild(se('path', {
+    d: arcD, fill:'none',
+    stroke:'rgba(16,185,129,.11)', 'stroke-width':'26', 'stroke-linecap':'round',
+    filter:'url(#glow)',
+  }));
+  svg.appendChild(se('path', {
+    d: arcD, fill:'none',
+    stroke:'rgba(16,185,129,.40)', 'stroke-width':'2.5',
+    'stroke-dasharray':'8 5', 'stroke-linecap':'round',
+  }));
+  const innerOff = SM * 0.52;
+  const pt2 = { x: pt.x - innerOff, y: pt.y };
+  const pb2 = { x: pb.x - innerOff, y: pb.y };
+  svg.appendChild(se('path', {
+    d: `M ${pt2.x.toFixed(2)} ${pt2.y.toFixed(2)} A ${R_ARC.toFixed(2)} ${R_ARC.toFixed(2)} 0 0 1 ${pb2.x.toFixed(2)} ${pb2.y.toFixed(2)}`,
+    fill:'none',
+    stroke:'rgba(16,185,129,.08)', 'stroke-width':'1.5', 'stroke-linecap':'round',
+  }));
+}
+
+/* Dynamic connector group */
+const cg = se('g', {});
+svg.appendChild(cg);
+
+/* ══════════════════════════════════════════
+   NODE FACTORY
+══════════════════════════════════════════ */
+function mkNode(cls, sz) {
+  const el = document.createElement('div');
+  el.className = `dn ${cls}`;
+  el.style.cssText = `width:${sz}px;height:${sz}px;opacity:0;left:-999px;top:-999px;`;
+  dial.appendChild(el);
+  return el;
+}
+function mkLbl(cls) {
+  const el = document.createElement('div');
+  el.className = cls;
+  el.style.cssText = `opacity:0;left:-999px;top:-999px;`;
+  dial.appendChild(el);
+  return el;
+}
+
+/* ══════════════════════════════════════════
+   ANIMATION
+══════════════════════════════════════════ */
+function easeIO(t) {
+  return t < .5 ? 16*t*t*t*t*t : 1 - Math.pow(-2*t+2, 5)/2;
+}
+
+function slideAnim(el, sx, sy, ex, ey, ms, delay, onDone) {
+  const t0 = performance.now() + delay;
+  (function frame(now) {
+    if (now < t0) { requestAnimationFrame(frame); return; }
+    const raw  = Math.min((now - t0) / ms, 1);
+    const prog = easeIO(raw);
+    el.style.left    = (sx + (ex - sx) * prog).toFixed(1) + 'px';
+    el.style.top     = (sy + (ey - sy) * prog).toFixed(1) + 'px';
+    el.style.opacity = Math.min(raw / 0.25, 1).toFixed(3);
+    if (raw < 1) requestAnimationFrame(frame);
+    else if (onDone) onDone();
+  })(performance.now());
+}
+
+/* ══════════════════════════════════════════
+   CREATE NODES
+══════════════════════════════════════════ */
+const mNodes = SEC.map((s, i) => {
+  const el  = mkNode('mn', SM);
+  el.innerHTML = `<i class="fas ${s.icon}" style="font-size:${(SM * .40).toFixed()}px"></i>`;
+  el.title = s.label;
+  el._i = i;
+
+  /* Label positioned BELOW the icon — pre-positioned, revealed after slide */
+  const ep  = colPos(i);
+  const lbl = mkLbl('mlbl');
+  lbl.textContent = s.label;
+  lbl.style.left  = ep.x + 'px';
+  lbl.style.top   = (ep.y + SM / 2 + LBL_BELOW) + 'px';
+  el._lbl = lbl;
+  return el;
+});
+
+const sNodes = SEC.map((s, si) =>
+  s.subs.map((sub, j) => {
+    const el  = mkNode('sn', SS);
+    el.innerHTML = `<i class="fas ${sub.i}" style="font-size:${(SS * .38).toFixed()}px"></i>`;
+    el.title = sub.l;
+    el._si = si; el._j = j;
+    const lbl = mkLbl('slbl');
+    lbl.textContent = sub.l;
+    el._lbl = lbl;
+    return el;
+  })
+);
+
+/* ══════════════════════════════════════════
+   LOAD ANIMATION
+   Icons slide in from the LEFT edge one by one,
+   settle on the arc; label fades in after icon lands.
+══════════════════════════════════════════ */
+function launchMainAnim() {
+  mNodes.forEach((el, i) => {
+    const ep = colPos(i);
+    if (IS_MOBILE) {
+      /* Slide up from below the bottom bar */
+      slideAnim(el, ep.x, LH + SM + 10, ep.x, ep.y, 360, i * 52, () => {
+        el._lbl.style.transition = 'opacity .15s ease';
+        el._lbl.style.opacity    = '1';
+      });
+    } else {
+      /* Slide in from the left edge */
+      slideAnim(el, -SM - 10, ep.y, ep.x, ep.y, 360, i * 52, () => {
+        el._lbl.style.transition = 'opacity .15s ease';
+        el._lbl.style.opacity    = '1';
+      });
+    }
+  });
+}
+setTimeout(launchMainAnim, 200);
+
+/* ══════════════════════════════════════════
+   CONNECTORS
+══════════════════════════════════════════ */
+function drawConn(si) {
+  cg.innerHTML = '';
+  if (si === null) return;
+
+  /* ── Mobile: vertical stem + horizontal sub-spine ── */
+  if (IS_MOBILE) {
+    const nj = SEC[si].subs.length;
+    const mp = colPos(si);
+    const subY = mp.y - SM / 2 - SS / 2 - 10;
+    /* Vertical stem */
+    cg.appendChild(se('line', {
+      x1: mp.x.toFixed(1), y1: (mp.y - SM / 2).toFixed(1),
+      x2: mp.x.toFixed(1), y2: (subY + SS / 2).toFixed(1),
+      stroke:'rgba(52,211,153,.45)','stroke-width':'1.5','stroke-dasharray':'5 4',
+    }));
+    /* Horizontal sub spine */
+    const x1 = subPos(si, 0, nj).x;
+    const x2 = subPos(si, nj - 1, nj).x;
+    cg.appendChild(se('line', {
+      x1: x1.toFixed(1), y1: subY.toFixed(1),
+      x2: x2.toFixed(1), y2: subY.toFixed(1),
+      stroke:'rgba(52,211,153,.38)','stroke-width':'1.5','stroke-dasharray':'5 4',
+    }));
+    cg.appendChild(se('circle', {
+      cx: mp.x.toFixed(1), cy: (mp.y - SM / 2).toFixed(1), r:'3',
+      fill:'rgba(52,211,153,.65)',
+    }));
+    return;
+  }
+
+  const nj  = SEC[si].subs.length;
+  const { R: SR, CX_local: SCX } = subArcParams(nj);
+
+  /* Extend arc slightly beyond top/bottom icons */
+  const ext   = SS / 2 + 10;
+  const hSpan = ((nj - 1) / 2) * SUB_YGAP;
+
+  /* Point on sub arc at tangential offset lt (world coords) */
+  function subArcAtT(lt) {
+    const angle = Math.asin(Math.max(-1, Math.min(1, lt / SR)));
+    const lr    = SCX + SR * Math.cos(angle);
+    return localToWorld(si, lr, lt);
+  }
+
+  const topPt  = subArcAtT(-(hSpan + ext));
+  const botPt  = subArcAtT( (hSpan + ext));
+
+  /* SVG arc: same radius, sweep=1 (clockwise in screen coords) — always correct
+     regardless of rotation because det(Jacobian local→world) = +1             */
+  const arcStr = `M ${topPt.x.toFixed(2)} ${topPt.y.toFixed(2)} ` +
+                 `A ${SR.toFixed(2)} ${SR.toFixed(2)} 0 0 1 ${botPt.x.toFixed(2)} ${botPt.y.toFixed(2)}`;
+
+  /* Glow halo */
+  cg.appendChild(se('path', {
+    d: arcStr, fill: 'none',
+    stroke: 'rgba(52,211,153,.10)', 'stroke-width': '18', 'stroke-linecap': 'round',
+    filter: 'url(#glow)',
+  }));
+  /* Dashed sub arc spine */
+  cg.appendChild(se('path', {
+    d: arcStr, fill: 'none',
+    stroke: 'rgba(52,211,153,.40)', 'stroke-width': '2.5',
+    'stroke-dasharray': '7 5', 'stroke-linecap': 'round',
+  }));
+
+  /* Radial dashed connector: main button edge → nearest sub icon, along u */
+  const p1 = localToWorld(si, SM / 2 + 5, 0);
+  const p2 = localToWorld(si, SM / 2 + SUB_GAP - 5, 0);
+  if (SUB_GAP > 10) {
+    cg.appendChild(se('line', {
+      x1: p1.x.toFixed(1), y1: p1.y.toFixed(1),
+      x2: p2.x.toFixed(1), y2: p2.y.toFixed(1),
+      stroke: 'rgba(52,211,153,.42)', 'stroke-width': '1.5', 'stroke-dasharray': '6 4',
+    }));
+  }
+
+  /* Junction dot at main button radial edge */
+  cg.appendChild(se('circle', {
+    cx: p1.x.toFixed(1), cy: p1.y.toFixed(1), r: '3.5',
+    fill: 'rgba(52,211,153,.65)',
+  }));
+}
+
+/* ══════════════════════════════════════════
+   CONTENT LOADER
+   ─────────────────────────────────────────
+   Instant synchronous swap — no animation, no GPU compositing layer,
+   no stale tile, no race condition possible.
+   The panel's own slide-in (from showPanel) already provides the
+   visual transition when switching main sections.
+══════════════════════════════════════════ */
+function loadContent(panelId, html) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  panel.innerHTML = html;
+}
+
+
+/* ══════════════════════════════════════════
+   PANEL / HIDE / SELECT
+══════════════════════════════════════════ */
+function showPanel(id) {
+  /* Snap every panel to invisible RIGHT NOW — no 0.42 s ghost fade */
+  document.querySelectorAll('.cpnl').forEach(p => {
+    p.classList.remove('on');
+    p.style.transition = 'none';          /* kill CSS class transition */
+    p.style.opacity    = '0';
+    p.style.transform  = 'translateX(28px)';
+  });
+  const target = document.getElementById(id);
+  if (!target) return;
+  void target.offsetWidth;                /* flush layout — registers the 'none' */
+  /* Strip inline overrides on the new panel so CSS class drives the fade-in */
+  target.style.transition = '';
+  target.style.opacity    = '';
+  target.style.transform  = '';
+  target.classList.add('on');
+}
+
+function hideSubs(si) {
+  if (si === null) return;
+  sNodes[si].forEach(el => {
+    el.style.transition = 'opacity .09s ease';
+    el.style.opacity    = '0';
+    el._lbl.style.transition = 'opacity .07s ease';
+    el._lbl.style.opacity    = '0';
+  });
+}
+
+let active = null;
+
+function selectSec(idx) {
+  if (active === idx) {
+    mNodes[active].classList.remove('on');
+    mNodes[active]._lbl.classList.remove('on');
+    hideSubs(active);
+    cg.innerHTML = '';
+    active = null;
+    showPanel('p-welcome');
+    return;
+  }
+  if (active !== null) {
+    mNodes[active].classList.remove('on');
+    mNodes[active]._lbl.classList.remove('on');
+    hideSubs(active);
+  }
+  active = idx;
+  mNodes[idx].classList.add('on');
+  mNodes[idx]._lbl.classList.add('on');
+  showPanel(SEC[idx].panel);
+
+  /* On mobile: show sub-tab strip above the main content */
+  if (IS_MOBILE && SEC[idx].subs.length > 0) {
+    const tabs = SEC[idx].subs.map((s, j) =>
+      `<button class="mob-sub-btn" data-si="${idx}" data-j="${j}">${s.l}</button>`
+    ).join('');
+    loadContent(SEC[idx].panel,
+      `<div class="mob-sub-nav">${tabs}</div><div class="mob-sub-body">${SEC[idx].mainHtml}</div>`
+    );
+  } else {
+    loadContent(SEC[idx].panel, SEC[idx].mainHtml);
+  }
+
+  /* Sub-icons animate into position */
+  const nj = SEC[idx].subs.length;
+  sNodes[idx].forEach((el, j) => {
+    const ep = subPos(idx, j, nj);
+    if (IS_MOBILE) {
+      /* Pop up from the main icon centre */
+      const mp = colPos(idx);
+      slideAnim(el, mp.x, mp.y, ep.x, ep.y, 250, j * 47, () => {
+        const lbl = el._lbl;
+        lbl.style.left       = ep.x + 'px';
+        lbl.style.top        = (ep.y + SS / 2 + 3) + 'px';  /* below sub-icon */
+        lbl.style.transform  = 'translate(-50%,0)';
+        lbl.style.transition = 'opacity .13s ease';
+        lbl.style.opacity    = '1';
+      });
+    } else {
+      /* Rise from below the bottom of the left panel */
+      slideAnim(el, ep.x, LH + SS + 20, ep.x, ep.y, 250, j * 47, () => {
+        const lbl = el._lbl;
+        lbl.style.left       = ep.x + 'px';
+        lbl.style.top        = (ep.y + SS / 2 + LBL_BELOW) + 'px';
+        lbl.style.transition = 'opacity .13s ease';
+        lbl.style.opacity    = '1';
+      });
+    }
+  });
+  drawConn(idx);
+}
+
+/* Reload on resize so JS geometry recalculates from fresh LW/LH.
+   Capture load-time dimensions so we never reload if the size hasn't
+   actually changed (prevents the page-load resize event from looping). */
+const _VW0 = window.innerWidth, _VH0 = window.innerHeight;
+let _rzTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(_rzTimer);
+  _rzTimer = setTimeout(() => {
+    if (Math.abs(window.innerWidth - _VW0) > 20 ||
+        Math.abs(window.innerHeight - _VH0) > 20) {
+      location.reload();
+    }
+  }, 400);
+});
+
+mNodes.forEach((el, i) => el.addEventListener('click', () => selectSec(i)));
+
+/* Mobile sub-tab delegation — tapping a tab button inside the panel */
+document.querySelector('.right').addEventListener('click', e => {
+  const btn = e.target.closest('.mob-sub-btn');
+  if (!btn) return;
+  const si = +btn.dataset.si, j = +btn.dataset.j;
+  btn.closest('.mob-sub-nav').querySelectorAll('.mob-sub-btn')
+    .forEach(b => b.classList.toggle('on', b === btn));
+  const body = btn.closest('.cpnl').querySelector('.mob-sub-body');
+  if (body) body.innerHTML = SEC[si].subs[j].html;
+});
+sNodes.forEach(grp => grp.forEach(el => {
+  el.addEventListener('click', e => {
+    e.stopPropagation();
+    /* Deactivate any previously active sub node */
+    sNodes.forEach(g => g.forEach(n => n.classList.remove('on')));
+    el.classList.add('on');
+    /* Ensure the panel is visible then inject sub-section content */
+    const sub = SEC[el._si].subs[el._j];
+    showPanel(SEC[el._si].panel);
+    if (IS_MOBILE) {
+      const panel = document.getElementById(SEC[el._si].panel);
+      panel.querySelectorAll('.mob-sub-btn').forEach((b, i) =>
+        b.classList.toggle('on', i === el._j));
+      const body = panel.querySelector('.mob-sub-body');
+      if (body) { body.innerHTML = sub.html; return; }
+    }
+    loadContent(SEC[el._si].panel, sub.html);
+  });
+}));
+</script>
+</body>
+</html>
